@@ -1,0 +1,52 @@
+---
+title: "Final Project - Data Collection EPPS 6302"
+subtitle: "Team Project: Waiting for Dispatch, Dallas Police Dispatch Delays, 2024–2026"
+author:
+  - "John Vasconcelos"
+  - "Avinash Kumar Singh"
+  - "Hung Hoang Tran"
+date: "2026-12-02"
+---
+
+::: callout-tip
+## Open the dashboard
+[**Dallas Dispatch Dashboard →**](dpd_dashboard.qmd){.btn .btn-primary}
+
+The *Calls & time*, *Neighborhoods* and *Race & models* pages run R in your browser (Shinylive), so the first load takes 20–40 seconds.
+:::
+
+# Links
+
+| Item | Link |
+|---|---|
+| **Published dashboard** | [Dallas Dispatch Dashboard](dpd_dashboard.qmd) |
+| **Paper (PDF)** | [Waiting for Dispatch](../files/epps6302/DPD_dispatch_delays_paper.pdf) |
+| **Slides (PowerPoint)** | [DPD_dispatch_delays_slides.pptx](../files/epps6302/DPD_dispatch_delays_slides.pptx) |
+| **Analysis notebook** | [Data collection and analysis (Quarto)](../files/epps6302/dpd_analysis_notebook.html) |
+| **Code repository** | [github.com/johnvasconcelos/dallas-police-dispatch](https://github.com/johnvasconcelos/dallas-police-dispatch) |
+| **Use of generative AI** | [AI_STATEMENT.md](https://github.com/johnvasconcelos/dallas-police-dispatch/blob/main/AI_STATEMENT.md) |
+
+# About the project
+
+How long do Dallas police calls wait between the moment a call is received and the moment a unit is dispatched? The project collects police, boundary and Census data through public APIs and asks three questions:
+
+- **How long?** How long do calls wait, and how much of the wait is explained by the type of call?
+- **Where?** For the same call type at the same time, do council districts and census tracts with more Black or Hispanic residents wait longer?
+- **Who calls?** Within the same tract and call type, does the wait differ by the race of the person who reported the call?
+
+**Main findings (163,500 dispatched calls, January 2024 – November 2026).** The median call waited 37.7 minutes, and 54% waited more than 30 minutes. Emergencies waited a median of 5.2 minutes; expediter (PSE) reports waited 127 minutes. Waits fell sharply in 2026. For the same call type and time, districts with fewer White residents waited longer (Spearman ρ = −0.71), and each percentage point of Black residents in a tract added about 0.6% to the wait, a gap that lies mostly between patrol divisions. Within the same tract, the complainant's own race made little difference.
+
+# Data collection through APIs
+
+| Source | API | Used for |
+|---|---|---|
+| [Dallas Police Incidents](https://www.dallasopendata.com/Public-Safety/Police-Incidents/qv6i-rri7) | Socrata SODA | Received and dispatched timestamps, call type, complainant race, division |
+| [Council districts](https://services2.arcgis.com/rwnOSbfKSwyTBcwN/ArcGIS/rest/services/CouncilBoundaries/FeatureServer/0) | ArcGIS REST | District boundaries (2022 plan) |
+| [2020 Census P.L. 94-171](https://www.census.gov/data/developers/data-sets/decennial-census.html) | Census API (`tidycensus`) | Block-level race for districts and tracts |
+| [ACS 2020–2024 5-year](https://www.census.gov/data/developers/data-sets/acs-5year.html) | Census API (`tidycensus`) | Tract income, poverty, renters and race |
+
+**From the initial reports to the API data.** The project's first exploratory reports used a file exported by hand and reported median delays of 10.2, 16.5 and 19.4 minutes. Rebuilding the same 2026 sample from the API showed why: the exported response field dropped the hours, clock times without dates broke waits that crossed midnight, and the unit of analysis changed from records to calls. With full API timestamps the median for that sample is 17.4 minutes, and 31.5% of those calls waited an hour or more. The comparison is documented in the paper (Section 5) and in the analysis notebook (Section 3).
+
+# Use of generative AI
+
+The initial exploratory reports were drafted with ChatGPT (OpenAI; model not recorded). The API pipeline, analysis, dashboard, paper and slides were developed with Claude Opus 5.5 (Anthropic) in agentic mode. The research question, the API approach, the focus on race and all editorial choices are the authors'; the authors ran the downloads and checked the results.

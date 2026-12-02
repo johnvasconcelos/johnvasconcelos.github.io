@@ -22,6 +22,9 @@ project:
     - apps/chi_square_table.html
     - apps/f_table.html
     - apps/tukey_table.html
+    - files/epps6302/DPD_dispatch_delays_paper.pdf
+    - files/epps6302/DPD_dispatch_delays_slides.pptx
+    - files/epps6302/dpd_analysis_notebook.html
 
 website:
   title: "John Vasconcelos"
@@ -131,6 +134,10 @@ website:
             text: Assignment 06
           - href: pages_epps_6302/assign07_Data_Collection.qmd
             text: Assignment 07
+          - href: pages_epps_6302/project_Data_Collection.qmd
+            text: Final Project (Dallas Police Dispatch)
+          - href: pages_epps_6302/dpd_dashboard.qmd
+            text: "Dallas Dispatch Dashboard"
     right:
       - icon: github
         href: https://github.com/johnvasconcelos
